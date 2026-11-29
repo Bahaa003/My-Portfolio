@@ -4,7 +4,7 @@ description: "test"
 date: 2026-11-29
 slug: "article"
 tags: []
-draft: true
+draft: false
 confidentiality: "public"
 ---
 
