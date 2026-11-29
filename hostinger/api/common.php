@@ -310,7 +310,7 @@ function parseFrontmatter(string $source): array
 function configuredBranch(array $settings): string
 {
     $branch = $settings['github_branch'] ?? 'master';
-    if (!is_string($branch) || !preg_match('/^[A-Za-z0-9._/-]{1,100}$/', $branch)) {
+    if (!is_string($branch) || !preg_match('#^[A-Za-z0-9._/-]{1,100}$#', $branch)) {
         throw new ApiError('Configured GitHub branch is invalid.', 500);
     }
 
