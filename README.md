@@ -92,8 +92,8 @@ The production static site is configured for GitHub Pages at
 `https://bahaa003.github.io/My-Portfolio`. Pushes to `master` run
 `.github/workflows/deploy-pages.yml` and publish the `dist/` directory.
 
-The `/admin` publishing studio is deployed as a separate Netlify site using
-the functions in `netlify/functions/`. It writes validated Markdown and image
-files through the GitHub Contents API; GitHub Pages then rebuilds the public
-site from the resulting commit. See `docs/publishing.md` for the required
-OAuth and Netlify environment variables.
+The `/admin` publishing studio currently uses Netlify Functions in
+`netlify/functions/`. The Hostinger migration replaces those endpoints with
+PHP under `hostinger/api/` and builds static Astro output on GitHub Actions.
+See `docs/publishing.md` for the current Netlify setup and
+`docs/hostinger-migration.md` for the Hostinger rollout steps.

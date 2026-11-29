@@ -1,5 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+
+const authStart = import.meta.env.PUBLIC_ADMIN_BACKEND === 'netlify'
+  ? '/.netlify/functions/admin-auth?route=start'
+  : '/api/admin-auth.php?route=start';
 ---
 
 <BaseLayout title="Publishing Studio" description="Private publishing studio." noindex>
@@ -13,7 +17,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <div id="login-panel" class="admin-panel">
       <h2>Sign in to continue</h2>
       <p class="text-secondary">Only the configured GitHub account can access publishing.</p>
-      <a class="admin-button admin-button-primary" href="/.netlify/functions/admin-auth?route=start">Continue with GitHub</a>
+      <a class="admin-button admin-button-primary" href={authStart}>Continue with GitHub</a>
       <p id="login-error" class="form-status is-error" hidden></p>
     </div>
 
@@ -163,9 +167,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   import TurndownService from 'turndown';
   import { marked } from 'marked';
 
-  const api = '/.netlify/functions/admin-api';
-  const auth = '/.netlify/functions/admin-auth';
-  const publicSite = 'https://bahaa003.github.io/My-Portfolio';
+  const isNetlifyBackend = import.meta.env.PUBLIC_ADMIN_BACKEND === 'netlify';
+  const api = isNetlifyBackend ? '/.netlify/functions/admin-api' : '/api/admin-api.php';
+  const auth = isNetlifyBackend ? '/.netlify/functions/admin-auth' : '/api/admin-auth.php';
+  const publicSite = import.meta.env.PUBLIC_SITE_URL || 'https://bahaa-aldeen-nawlo.com';
   const $ = (id) => document.getElementById(id);
   const state = { collection: null, current: null, csrf: '', articles: [] };
   const lowlight = createLowlight(common);
@@ -187,7 +192,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   function setCoverPreview(url) {
     const wrap = $('cover-preview-wrap');
     const image = $('cover-preview');
-    const publicUrl = url?.startsWith('/My-Portfolio/') ? `${publicSite}${url.slice('/My-Portfolio'.length)}` : url;
+    const publicUrl = url?.startsWith('/My-Portfolio/')
+      ? `https://bahaa003.github.io${url}`
+      : url?.startsWith('/') ? `${publicSite}${url}` : url;
     image.src = publicUrl || '';
     wrap.hidden = !url;
     $('cover-status').textContent = url ? 'Uploaded and ready to save' : 'Optional';

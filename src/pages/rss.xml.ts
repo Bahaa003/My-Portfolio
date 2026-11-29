@@ -11,14 +11,14 @@ export async function GET(context: APIContext) {
       title: entry.data.title,
       description: entry.data.description,
       pubDate: entry.data.date,
-      link: new URL(`/My-Portfolio/writeups/${entrySlug(entry)}`, SITE.url).toString(),
+      link: new URL(`${import.meta.env.BASE_URL}writeups/${entrySlug(entry)}`, SITE.url).toString(),
       categories: entry.data.tags,
     })),
     ...posts.map((entry) => ({
       title: entry.data.title,
       description: entry.data.description,
       pubDate: entry.data.date,
-      link: new URL(`/My-Portfolio/blog/${entrySlug(entry)}`, SITE.url).toString(),
+      link: new URL(`${import.meta.env.BASE_URL}blog/${entrySlug(entry)}`, SITE.url).toString(),
       categories: entry.data.tags,
     })),
   ].sort((a, b) => b.pubDate.valueOf() - a.pubDate.valueOf());
