@@ -21,7 +21,6 @@ The relevant content collections are:
 
 - `src/content/projects/`
 - `src/content/writeups/`
-- `src/content/labs/`
 - `src/content/blog/`
 
 Only content with `draft: false` and non-private confidentiality is published.

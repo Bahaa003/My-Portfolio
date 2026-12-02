@@ -23,11 +23,6 @@ export async function getPublicProjects(): Promise<CollectionEntry<'projects'>[]
   return entries.sort((a, b) => (b.data.date?.valueOf() ?? 0) - (a.data.date?.valueOf() ?? 0));
 }
 
-export async function getPublicLabs(): Promise<CollectionEntry<'labs'>[]> {
-  const entries = await getCollection('labs', ({ data }) => isPubliclyVisible(data));
-  return entries.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
-}
-
 export async function getPublicBlogPosts(): Promise<CollectionEntry<'blog'>[]> {
   const entries = await getCollection('blog', ({ data }) => isPubliclyVisible(data));
   return entries.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());

@@ -15,7 +15,6 @@ export const SITE = {
 export const NAV_LINKS = [
   { label: 'Work', href: '/work' },
   { label: 'Write-ups', href: '/writeups' },
-  { label: 'Labs', href: '/labs' },
   { label: 'Blog', href: '/blog' },
   { label: 'YouTube', href: '/youtube' },
   { label: 'About', href: '/about' },

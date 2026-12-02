@@ -1,7 +1,7 @@
 # Bahaa Aldeen Nawlo — Security Portfolio
 
 A static Astro + TypeScript + MDX portfolio for a junior penetration tester,
-covering write-ups, security work, training labs, blog posts, a CV, and
+covering write-ups, security work, blog posts, a CV, and
 YouTube videos. Dark-first, minimal, editorial design system driven entirely
 by CSS custom properties.
 
@@ -32,7 +32,7 @@ src/
 │   ├── profile.ts         Short factual bio (homepage + /about)
 │   ├── cv.ts               Structured CV data — renders /cv directly
 │   └── youtube.ts          Config-driven video list (no API integration yet)
-├── content.config.ts      Content collection schemas (writeups/projects/labs/blog)
+├── content.config.ts      Content collection schemas (writeups/projects/blog)
 ├── content/                MDX/Markdown content files, one folder per collection
 ├── components/             UI, layout, home-section, and content-type components
 ├── layouts/                 BaseLayout, ArticleLayout, CvLayout
@@ -81,7 +81,7 @@ Before publishing:
 - Replace `public/og-default.svg` with a real 1200×630 PNG/JPG.
 - Confirm the production domain in `src/config/site.ts`.
 - Keep client/security-assessment details generalized unless explicit permission exists to publish them.
-- Add real write-ups/labs/blog posts as they are ready; do not publish placeholders as finished work.
+- Add real write-ups/blog posts as they are ready; do not publish placeholders as finished work.
 - Add the real YouTube channel URL when the channel exists.
 - Verify `public/.well-known/security.txt` and the public contact address.
 - Enable HSTS only after the production domain is confirmed to be HTTPS-only and the deployment configuration is verified.

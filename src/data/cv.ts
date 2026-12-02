@@ -78,7 +78,7 @@ export const CV = {
   training: [
     {
       name: 'PortSwigger Web Security Academy',
-      detail: 'Completed hands-on labs across multiple web vulnerability categories.',
+      detail: 'Completed hands-on training across multiple web vulnerability categories.',
     },
     {
       name: 'TryHackMe',

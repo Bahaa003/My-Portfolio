@@ -60,26 +60,6 @@ const projects = defineCollection({
     }),
 });
 
-const labs = defineCollection({
-  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/labs' }),
-  schema: z.object({
-    title: z.string(),
-    // Platform-agnostic: free text rather than a fixed enum, so any
-    // legal training platform (PortSwigger, TryHackMe, HTB, etc.) fits
-    // without forcing one platform's vocabulary onto another.
-    platform: z.string(),
-    vulnerabilityCategory: z.string(),
-    // Free text as well: PortSwigger uses apprentice/practitioner/expert,
-    // TryHackMe uses easy/medium/hard, other platforms differ again.
-    // Store whatever the platform actually calls it.
-    difficulty: z.string().optional(),
-    status: z.enum(['completed', 'in-progress']),
-    date: z.date(),
-    writeupUrl: z.string().optional(), // internal path or external URL
-    draft: z.boolean().default(false),
-  }),
-});
-
 const blog = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/blog' }),
   schema: ({ image }) =>
@@ -101,4 +81,4 @@ const blog = defineCollection({
     }),
 });
 
-export const collections = { writeups, projects, labs, blog };
+export const collections = { writeups, projects, blog };
