@@ -1,4 +1,5 @@
 ---
+import '../styles/article-content.css';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 const authStart = import.meta.env.PUBLIC_ADMIN_BACKEND === 'netlify'
@@ -9,9 +10,7 @@ const authStart = import.meta.env.PUBLIC_ADMIN_BACKEND === 'netlify'
 <BaseLayout title="Publishing Studio" description="Private publishing studio." noindex>
   <section class="page section admin-page">
     <header class="admin-heading">
-      <p class="mono text-secondary">Private publishing studio</p>
       <h1>Write and publish</h1>
-      <p class="text-secondary">Create Blog posts and Security Write-ups without touching Markdown or Git.</p>
     </header>
 
     <div id="login-panel" class="admin-panel">
@@ -28,16 +27,10 @@ const authStart = import.meta.env.PUBLIC_ADMIN_BACKEND === 'netlify'
           <span class="text-secondary"> · Publishing dashboard</span>
         </div>
         <div class="toolbar-actions">
-          <button id="new-blog" class="admin-button admin-button-secondary" type="button">Add Blog</button>
-          <button id="new-writeup" class="admin-button admin-button-secondary" type="button">Add Write-up</button>
+          <button id="new-blog" class="admin-button admin-button-secondary" type="button">New blog</button>
+          <button id="new-writeup" class="admin-button admin-button-secondary" type="button">New write-up</button>
           <button id="logout" class="admin-button admin-button-quiet" type="button">Sign out</button>
         </div>
-      </div>
-
-      <div class="stats-grid">
-        <div class="stat-card"><strong id="published-count">0</strong><span>Published</span></div>
-        <div class="stat-card"><strong id="draft-count">0</strong><span>Drafts</span></div>
-        <div class="stat-card"><strong id="total-count">0</strong><span>Total articles</span></div>
       </div>
 
       <div class="dashboard-layout">
@@ -60,7 +53,7 @@ const authStart = import.meta.env.PUBLIC_ADMIN_BACKEND === 'netlify'
             <div class="editor-top">
               <div>
                 <p id="editor-mode" class="mono text-secondary">New article</p>
-                <h2 id="editor-heading">Choose Blog or Write-up</h2>
+                <h2 id="editor-heading">Blog post</h2>
               </div>
               <div class="editor-actions">
                 <button id="preview-button" class="admin-button admin-button-secondary" type="button">Preview</button>
@@ -69,31 +62,25 @@ const authStart = import.meta.env.PUBLIC_ADMIN_BACKEND === 'netlify'
             </div>
 
             <div class="writing-main">
-              <label class="title-field"><span class="visually-hidden">Title</span><input id="title" required maxlength="180" placeholder="Untitled article" /></label>
-              <label class="subtitle-field"><span class="visually-hidden">Description / excerpt</span><textarea id="description" rows="2" maxlength="300" required placeholder="Add a short introduction..."></textarea></label>
+              <label class="title-field"><span class="visually-hidden">Title</span><input id="title" dir="auto" required maxlength="180" placeholder="Untitled article" /></label>
+              <label class="subtitle-field"><span class="visually-hidden">Description / excerpt</span><textarea id="description" dir="auto" rows="2" maxlength="300" placeholder="Add a short introduction (optional)"></textarea></label>
               <div class="editor-toolbar" aria-label="Formatting toolbar">
                 <button type="button" data-command="paragraph" title="Paragraph" aria-label="Paragraph">¶</button>
-                <button type="button" data-command="h1" title="Heading 1" aria-label="Heading 1">H1</button><button type="button" data-command="h2" title="Heading 2" aria-label="Heading 2">H2</button><button type="button" data-command="h3" title="Heading 3" aria-label="Heading 3">H3</button>
+                <button type="button" data-command="h2" title="Heading 2" aria-label="Heading 2">H2</button><button type="button" data-command="h3" title="Heading 3" aria-label="Heading 3">H3</button>
                 <button type="button" data-command="bold" title="Bold (Ctrl/Cmd+B)" aria-label="Bold"><strong>B</strong></button><button type="button" data-command="italic" title="Italic (Ctrl/Cmd+I)" aria-label="Italic"><em>I</em></button>
                 <button type="button" data-command="underline" title="Underline (Ctrl/Cmd+U)" aria-label="Underline"><u>U</u></button><button type="button" data-command="strike" title="Strikethrough" aria-label="Strikethrough"><s>S</s></button>
                 <button type="button" data-command="code" title="Inline code" aria-label="Inline code">&#123; &#125;</button><button type="button" data-command="blockquote" title="Blockquote" aria-label="Blockquote">❝</button>
                 <button type="button" data-command="bullet" title="Bullet list" aria-label="Bullet list">•</button><button type="button" data-command="ordered" title="Numbered list" aria-label="Numbered list">1.</button>
-                <button type="button" data-command="link" title="Add link" aria-label="Add link">↗</button><button type="button" data-command="image" title="Insert image" aria-label="Insert image">▧</button>
-                <button type="button" data-command="table" title="Insert table" aria-label="Insert table">▦</button><button type="button" data-command="hr" title="Horizontal divider" aria-label="Horizontal divider">—</button>
-                <select id="code-language" aria-label="Code language">
-                  <option value="">Code language</option><option>python</option><option>javascript</option><option>typescript</option>
+                <button type="button" data-command="link" title="Add link" aria-label="Add link">Link</button><button type="button" data-command="image" title="Insert image" aria-label="Insert image">Image</button>
+                <button type="button" data-command="table" title="Insert table" aria-label="Insert table">Table</button><button type="button" data-command="hr" title="Horizontal divider" aria-label="Horizontal divider">—</button>
+                <button type="button" data-command="codeblock">Code block</button>
+                <select id="code-language" hidden aria-label="Code language">
+                  <option value="">Plain text</option><option>python</option><option>javascript</option><option>typescript</option>
                   <option>bash</option><option>sql</option><option>json</option><option>html</option><option>css</option><option>php</option><option>http</option>
                 </select>
               </div>
-              <div id="editor" class="rich-editor" aria-label="Article content"></div>
-              <div id="slash-menu" class="slash-menu" hidden aria-label="Insert block">
-                <button type="button" data-slash-command="paragraph"><strong>Text</strong><span>Start a paragraph</span></button>
-                <button type="button" data-slash-command="h2"><strong>Heading</strong><span>Section heading</span></button>
-                <button type="button" data-slash-command="bullet"><strong>Bullet list</strong><span>Unordered list</span></button>
-                <button type="button" data-slash-command="ordered"><strong>Numbered list</strong><span>Ordered list</span></button>
-                <button type="button" data-slash-command="blockquote"><strong>Quote</strong><span>Highlight a thought</span></button>
-                <button type="button" data-slash-command="codeblock"><strong>Code block</strong><span>Commands, HTTP, or scripts</span></button>
-              </div>
+              <p id="code-help" class="code-help" hidden>Press ↓ on the last line to continue writing below the code block.</p>
+              <div class="rich-editor"><div id="editor" class="article-content"></div></div>
               <div class="editor-footer">
                 <span id="word-count" class="text-secondary">0 words · 1 min read</span>
                 <span id="save-status" class="text-secondary" role="status">Ready to write</span>
@@ -105,8 +92,7 @@ const authStart = import.meta.env.PUBLIC_ADMIN_BACKEND === 'netlify'
               <p id="form-status" class="form-status" role="status"></p>
             </div>
 
-            <aside class="settings-sidebar" aria-label="Article settings">
-              <details>
+            <details class="settings-sidebar">
                 <summary>Article settings</summary>
                 <div class="settings-content">
                   <label>Slug<input id="slug" required maxlength="90" pattern="[a-z0-9-]+" /></label>
@@ -114,7 +100,6 @@ const authStart = import.meta.env.PUBLIC_ADMIN_BACKEND === 'netlify'
                   <label>Tags <span class="field-help">comma separated</span><input id="tags" placeholder="web security, research" /></label>
                   <label>Cover image<input id="cover-file" type="file" accept="image/png,image/jpeg,image/webp,image/gif" /><small id="cover-status">Optional</small><span id="cover-preview-wrap" class="cover-preview-wrap" hidden><img id="cover-preview" alt="Cover preview" /><button id="remove-cover" class="remove-cover" type="button">Remove cover</button></span></label>
                 </div>
-              </details>
 
               <fieldset id="blog-fields" hidden>
                 <legend>Blog settings</legend>
@@ -137,7 +122,7 @@ const authStart = import.meta.env.PUBLIC_ADMIN_BACKEND === 'netlify'
                 <label>Tools used <span class="field-help">comma separated</span><input id="technologies" placeholder="Burp Suite, HTTP, Nmap" /></label>
                 <label>References <span class="field-help">one URL per line</span><textarea id="references" rows="3"></textarea></label>
               </fieldset>
-            </aside>
+            </details>
           </form>
         </main>
       </div>
@@ -146,12 +131,29 @@ const authStart = import.meta.env.PUBLIC_ADMIN_BACKEND === 'netlify'
 
   <dialog id="preview-dialog" class="preview-dialog">
     <form method="dialog"><button class="close-button" aria-label="Close preview">×</button></form>
-    <article id="preview-content" class="article-body"></article>
+    <header class="preview-header">
+      <h1 id="preview-title" dir="auto"></h1>
+      <p id="preview-description" dir="auto"></p>
+      <img id="preview-cover" alt="" hidden />
+    </header>
+    <article id="preview-content" class="article-content"></article>
+  </dialog>
+  <dialog id="link-dialog" class="preview-dialog link-dialog">
+    <form id="link-form" method="dialog">
+      <h2>Insert link</h2>
+      <label>Text<input id="link-text" required /></label>
+      <label>URL<input id="link-url" required placeholder="https://example.com" /></label>
+      <div class="editor-actions">
+        <button type="button" id="cancel-link" class="admin-button admin-button-secondary">Cancel</button>
+        <button type="submit" class="admin-button admin-button-primary">Insert link</button>
+      </div>
+    </form>
   </dialog>
 </BaseLayout>
 
 <script>
   // @ts-nocheck
+  import { formatArticleContent } from '../lib/formatArticleContent';
   import { Editor } from '@tiptap/core';
   import StarterKit from '@tiptap/starter-kit';
   import Link from '@tiptap/extension-link';
@@ -174,18 +176,23 @@ const authStart = import.meta.env.PUBLIC_ADMIN_BACKEND === 'netlify'
   const $ = (id) => document.getElementById(id);
   const state = { collection: null, current: null, csrf: '', articles: [] };
   const lowlight = createLowlight(common);
+  const uploadedImages = new Map();
   const turndown = new TurndownService({ headingStyle: 'atx', codeBlockStyle: 'fenced', bulletListMarker: '-' });
   turndown.addRule('fencedCode', {
     filter: 'pre',
     replacement: (content, node) => {
       const code = node.querySelector('code');
       const language = code?.className.match(/language-([\w-]+)/)?.[1] || '';
-      return `\n\n\`\`\`${language}\n${code?.textContent || content}\n\`\`\`\n\n`;
+      const source = code?.textContent ?? content;
+      const longest = (source.match(/`+/g) || []).reduce((length, run) => Math.max(length, run.length), 2);
+      const fence = '`'.repeat(longest + 1);
+      return `\n\n${fence}${language}\n${source}\n${fence}\n\n`;
     },
   });
 
   function setText(id, value) { $(id).textContent = value; }
   function list(value) { return value.split(',').map((item) => item.trim()).filter(Boolean); }
+  function formList(value) { return Array.isArray(value) ? value : typeof value === 'string' ? list(value) : []; }
   function slugify(value) { return value.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80) || 'article'; }
   function errorMessage(error) { return error instanceof Error ? error.message : 'Request failed.'; }
   function setStatus(message, error = false) { const el = $('form-status'); el.textContent = message; el.classList.toggle('is-error', error); }
@@ -195,7 +202,8 @@ const authStart = import.meta.env.PUBLIC_ADMIN_BACKEND === 'netlify'
     const publicUrl = url?.startsWith('/My-Portfolio/')
       ? `https://bahaa003.github.io${url}`
       : url?.startsWith('/') ? `${publicSite}${url}` : url;
-    image.src = publicUrl || '';
+    const localUrl = [...uploadedImages].find(([, remote]) => remote === url)?.[0];
+    image.src = localUrl || publicUrl || '';
     wrap.hidden = !url;
     $('cover-status').textContent = url ? 'Uploaded and ready to save' : 'Optional';
   }
@@ -218,7 +226,10 @@ const authStart = import.meta.env.PUBLIC_ADMIN_BACKEND === 'netlify'
     return data;
   }
   function frontmatter(fields, body) {
-    const lines = ['---', `title: ${JSON.stringify(fields.title)}`, `description: ${JSON.stringify(fields.description)}`, `date: ${fields.date}`, `slug: ${JSON.stringify(fields.slug)}`, `tags: ${JSON.stringify(fields.tags)}`, `draft: ${fields.draft}`, 'confidentiality: "public"'];
+    const lines = ['---', `title: ${JSON.stringify(fields.title)}`, `description: ${JSON.stringify(fields.description)}`, `date: ${fields.date}`, `slug: ${JSON.stringify(fields.slug)}`, `tags: ${JSON.stringify(fields.tags)}`, `draft: ${fields.draft}`, `confidentiality: ${JSON.stringify(state.metadata?.confidentiality || "public")}`];
+    for (const key of ['updatedDate', 'cover', 'coverAlt', 'author']) {
+      if (state.metadata?.[key]) lines.push(`${key}: ${JSON.stringify(state.metadata[key])}`);
+    }
     if (fields.coverUrl) lines.push(`coverUrl: ${JSON.stringify(fields.coverUrl)}`);
     if (state.collection === 'blog') {
       if (fields.category) lines.push(`category: ${JSON.stringify(fields.category)}`);
@@ -231,7 +242,7 @@ const authStart = import.meta.env.PUBLIC_ADMIN_BACKEND === 'netlify'
       if (fields.difficulty) lines.push(`difficulty: ${JSON.stringify(fields.difficulty)}`);
       lines.push(`technologies: ${JSON.stringify(fields.technologies)}`);
       lines.push(`references: ${JSON.stringify(fields.references)}`);
-      lines.push('featured: false');
+      lines.push(`featured: ${state.metadata?.featured === true}`);
     }
     return `${lines.join('\n')}\n---\n\n${body.trim()}\n`;
   }
@@ -246,26 +257,46 @@ const authStart = import.meta.env.PUBLIC_ADMIN_BACKEND === 'netlify'
     };
   }
   function fill(fields, body) {
+    state.metadata = fields;
     $('title').value = fields.title || ''; $('slug').value = fields.slug || slugify(fields.title || '');
+    delete $('slug').dataset.custom;
     $('description').value = fields.description || ''; $('date').value = fields.date || new Date().toISOString().slice(0, 10);
-    $('tags').value = (fields.tags || []).join(', '); $('blog-category').value = fields.category || '';
+    $('tags').value = formList(fields.tags).join(', '); $('blog-category').value = fields.category || '';
     $('seo-title').value = fields.seoTitle || ''; $('seo-description').value = fields.seoDescription || '';
     $('category').value = fields.category || 'web'; $('severity').value = fields.severity || '';
     $('target').value = fields.target || ''; $('difficulty').value = fields.difficulty || '';
-    $('technologies').value = (fields.technologies || []).join(', '); $('references').value = (fields.references || []).join('\n');
+    $('technologies').value = formList(fields.technologies).join(', '); $('references').value = formList(fields.references).join('\n');
     state.coverUrl = fields.coverUrl || ''; setCoverPreview(state.coverUrl);
-    editor.commands.setContent(body ? marked.parse(body) : '');
+    const documentBody = document.createElement('template');
+    documentBody.innerHTML = body ? marked.parse(body) : '';
+    for (const [local, remote] of uploadedImages) {
+      documentBody.content.querySelectorAll('img').forEach((image) => {
+        if (image.getAttribute('src') === remote) image.setAttribute('src', local);
+      });
+    }
+    editor.commands.setContent(documentBody.innerHTML, { emitUpdate: false });
+    state.articleVersion = (state.articleVersion || 0) + 1;
+    state.originalBody = body;
+    state.bodyChanged = false;
+    state.dirty = false;
+    syncToolbar();
     updateCount();
   }
   function articleButton(article) {
     const button = document.createElement('button'); button.type = 'button'; button.className = 'article-list-item';
-    button.innerHTML = `<strong>${article.title || article.name}</strong><span>${article.draft ? 'Draft' : 'Published'} · ${article.date || ''}</span>`;
-    button.addEventListener('click', () => loadArticle(article)); return button;
+    const title = document.createElement('strong');
+    title.textContent = article.title || article.name;
+    title.dir = 'auto';
+    const meta = document.createElement('span');
+    meta.textContent = `${article.collection === 'blog' ? 'Blog' : 'Write-up'} · ${article.draft ? 'Draft' : 'Published'}`;
+    button.append(title, meta);
+    button.addEventListener('click', () => loadArticle(article).catch((error) => setStatus(errorMessage(error), true)));
+    return button;
   }
   async function loadList() {
-    const collections = state.collection ? [state.collection] : ['blog', 'writeups'];
+    const collections = ['blog', 'writeups'];
     const results = (await Promise.all(collections.map((collection) => request(`${api}?action=list&collection=${collection}`).then((items) => items.map((item) => ({ ...item, collection })) )))).flat();
-    state.articles = results; renderList(); updateStats();
+    state.articles = results; renderList();
   }
   function renderList() {
     const term = $('article-search').value.toLowerCase(); const filter = $('collection-filter').value;
@@ -274,70 +305,237 @@ const authStart = import.meta.env.PUBLIC_ADMIN_BACKEND === 'netlify'
     setText('list-status', `${items.length} article${items.length === 1 ? '' : 's'}`);
     items.forEach((item) => listEl.append(articleButton(item)));
   }
-  function updateStats() {
-    setText('published-count', state.articles.filter((item) => !item.draft).length);
-    setText('draft-count', state.articles.filter((item) => item.draft).length);
-    setText('total-count', state.articles.length);
-  }
   async function loadArticle(article) {
+    if (state.saving) return;
+    if (!canLeaveArticle()) return;
+    const loadId = state.loadId = (state.loadId || 0) + 1;
     const data = await request(`${api}?action=read&collection=${article.collection}&path=${encodeURIComponent(article.path)}`);
+    if (loadId !== state.loadId || state.saving) return;
     state.current = { ...article, sha: data.sha }; setEditorMode(article.collection);
     const parsed = data.content.match(/^---\s*\n([\s\S]*?)\n---\s*\n?([\s\S]*)$/); const fields = {};
     if (parsed) parsed[1].split('\n').forEach((line) => { const i = line.indexOf(':'); if (i > 0) { const key = line.slice(0, i).trim(); const raw = line.slice(i + 1).trim(); try { fields[key] = JSON.parse(raw); } catch { fields[key] = raw.replace(/^['"]|['"]$/g, ''); } } });
     fill(fields, parsed ? parsed[2] : data.content); $('delete-button').hidden = false; setStatus(''); setText('save-status', 'Loaded');
   }
-  async function upload(file) {
-    setCoverPreview(URL.createObjectURL(file));
-    const bytes = new Uint8Array(await file.arrayBuffer()); let binary = ''; bytes.forEach((byte) => { binary += String.fromCharCode(byte); });
-    const data = await request(`${api}?action=upload&collection=${state.collection}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ action: 'upload', collection: state.collection, slug: $('slug').value, name: file.name.replace(/[^a-zA-Z0-9_.-]/g, '-'), contentBase64: btoa(binary) }) });
-    state.coverUrl = data.url; setText('save-status', 'Cover uploaded; save the article to keep it');
+  async function uploadImage(file) {
+    const collection = state.collection;
+    const slug = $('slug').value || slugify($('title').value);
+    const bytes = new Uint8Array(await file.arrayBuffer());
+    let binary = '';
+    for (const byte of bytes) binary += String.fromCharCode(byte);
+    const data = await request(`${api}?action=upload&collection=${collection}`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({
+        action: 'upload', collection, slug,
+        name: file.name.replace(/[^a-zA-Z0-9_.-]/g, '-'), contentBase64: btoa(binary),
+      }),
+    });
+    return data.url;
   }
-  async function insertImage(file) {
-    const bytes = new Uint8Array(await file.arrayBuffer()); let binary = ''; bytes.forEach((byte) => { binary += String.fromCharCode(byte); });
-    const data = await request(`${api}?action=upload&collection=${state.collection}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ action: 'upload', collection: state.collection, slug: $('slug').value, name: file.name.replace(/[^a-zA-Z0-9_.-]/g, '-'), contentBase64: btoa(binary) }) });
-    editor.chain().focus().setImage({ src: data.url, alt: file.name }).run();
+  async function attachImage(file, cover = false) {
+    if (state.uploading) return;
+    state.uploading = true;
+    setText('save-status', 'Uploading image…');
+    const selection = editor.state.selection.from;
+    const documentBeforeUpload = editor.state.doc;
+    const version = state.articleVersion;
+    try {
+      const url = await uploadImage(file);
+      if (version !== state.articleVersion) return;
+      const localUrl = URL.createObjectURL(file);
+      uploadedImages.set(localUrl, url);
+      if (cover) {
+        state.coverUrl = url;
+        markDirty();
+        setCoverPreview(url);
+      } else {
+        const chain = editor.chain().focus();
+        if (editor.state.doc === documentBeforeUpload) chain.setTextSelection(selection);
+        chain.setImage({ src: localUrl, alt: file.name.replace(/\.[^.]+$/, '') }).run();
+      }
+      setText('save-status', 'Image attached. Save your changes.');
+    } finally {
+      state.uploading = false;
+    }
+  }
+  function articleHTML() {
+    const content = document.createElement('template');
+    content.innerHTML = editor.getHTML();
+    content.content.querySelectorAll('img').forEach((image) => {
+      const url = uploadedImages.get(image.getAttribute('src'));
+      if (url) image.setAttribute('src', url);
+    });
+    return content.innerHTML;
   }
   async function save(draft) {
-    if (!state.collection) throw new Error('Choose Blog or Write-up first.');
-    const fields = fieldsFromForm(draft); if (!fields.title || !fields.description || !fields.date || !editor.getText().trim()) throw new Error('Title, description, date, and content are required.');
-    const content = frontmatter(fields, turndown.turndown(editor.getHTML()));
+    if (state.saving) return;
+    if (state.uploading) throw new Error('Wait for the image upload to finish.');
+    const fields = fieldsFromForm(draft);
+    if (!fields.title || !fields.date || editor.isEmpty) throw new Error('Add a title, publication date, and article content.');
+    const body = state.bodyChanged ? turndown.turndown(articleHTML()) : state.originalBody;
+    const content = frontmatter(fields, body);
     const targetPath = `src/content/${state.collection}/${fields.slug}.md`;
     const sameFile = state.current?.path === targetPath;
-    const data = await request(`${api}?action=save&collection=${state.collection}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ action: 'save', collection: state.collection, ...fields, content, sha: sameFile ? state.current?.sha : undefined, previousPath: sameFile ? undefined : state.current?.path, previousSha: sameFile ? undefined : state.current?.sha }) });
+    const revision = state.revision;
+    state.saving = true;
+    let data;
+    try {
+      data = await request(`${api}?action=save&collection=${state.collection}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ action: 'save', collection: state.collection, ...fields, content, sha: sameFile ? state.current?.sha : undefined, previousPath: sameFile ? undefined : state.current?.path, previousSha: sameFile ? undefined : state.current?.sha }) });
+    } finally {
+      state.saving = false;
+    }
     state.current = { ...(state.current || {}), name: data.path.split('/').pop(), path: data.path, sha: data.sha, collection: state.collection, ...fields };
-    setText('save-status', draft ? 'Draft saved' : 'Published'); setStatus(draft ? 'Draft saved to GitHub.' : 'Published successfully. GitHub Pages will deploy the update.');
+    if (revision === state.revision) state.dirty = false;
+    setText('save-status', state.dirty ? 'Unsaved changes' : draft ? 'Draft saved' : 'Published'); setStatus(draft ? 'Draft saved to GitHub.' : 'Published to GitHub. The site updates after deployment.');
     await loadList();
   }
-  const editor = new Editor({ element: $('editor'), extensions: [StarterKit.configure({ link: false, underline: false, codeBlock: false }), Underline, Link.configure({ openOnClick: false }), Image.configure({ allowBase64: false }), Table.configure({ resizable: true }), TableRow, TableHeader, TableCell, Placeholder.configure({ placeholder: 'Start writing... Type / for blocks, or use the toolbar.' }), CodeBlockLowlight.configure({ lowlight })], content: '' });
-  editor.on('update', () => { updateCount(); setText('save-status', 'Unsaved changes'); });
-  document.querySelectorAll('#article-form input, #article-form textarea, #article-form select').forEach((field) => field.addEventListener('input', () => setText('save-status', 'Unsaved changes')));
-  const slashMenu = $('slash-menu');
-  let slashPosition = 0;
-  editor.view.dom.addEventListener('keyup', (event) => {
-    if (event.key !== '/') return;
-    slashPosition = editor.state.selection.from;
-    slashMenu.hidden = false;
+  turndown.keep(['s', 'u']);
+  turndown.addRule('table', {
+    filter: 'table',
+    replacement: (_, table) => `\n\n${table.outerHTML}\n\n`,
   });
-  editor.view.dom.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') slashMenu.hidden = true;
+
+  const editor = new Editor({
+    element: $('editor'),
+    extensions: [
+      StarterKit.configure({ link: false, underline: false, codeBlock: false }),
+      Underline, Link.configure({ openOnClick: false }), Image.configure({ allowBase64: false }),
+      Table.configure({ resizable: true }), TableRow, TableHeader, TableCell,
+      Placeholder.configure({ placeholder: 'Start writing… Use the toolbar or type Markdown shortcuts.' }),
+      CodeBlockLowlight.configure({ lowlight }),
+    ],
+    editorProps: { attributes: { role: 'textbox', 'aria-label': 'Article content', 'aria-multiline': 'true' } },
+    textDirection: 'auto',
   });
-  slashMenu.querySelectorAll('[data-slash-command]').forEach((button) => button.addEventListener('click', () => {
-    const command = button.dataset.slashCommand;
-    const chain = editor.chain().focus().deleteRange({ from: slashPosition - 1, to: slashPosition });
-    ({ paragraph: () => chain.setParagraph(), h2: () => chain.setHeading({ level: 2 }), bullet: () => chain.toggleBulletList(), ordered: () => chain.toggleOrderedList(), blockquote: () => chain.toggleBlockquote(), codeblock: () => chain.setCodeBlock() }[command] || (() => chain))().run();
-    slashMenu.hidden = true;
-  }));
+  function markDirty() {
+    state.dirty = true;
+    state.revision = (state.revision || 0) + 1;
+    setText('save-status', 'Unsaved changes');
+  }
+  editor.on('update', () => {
+    state.bodyChanged = true;
+    updateCount();
+    markDirty();
+  });
+  document.querySelectorAll('#article-form input, #article-form textarea, #article-form select').forEach((field) => {
+    if (field.type !== 'file') field.addEventListener('input', markDirty);
+  });
+  function syncToolbar() {
+    const inCode = editor.isActive('codeBlock');
+    $('code-language').hidden = !inCode;
+    $('code-help').hidden = !inCode;
+    if (inCode) {
+      const language = editor.getAttributes('codeBlock').language || '';
+      const select = $('code-language');
+      if (language && !Array.from(select.options).some((option) => option.value === language)) {
+        select.add(new Option(language, language));
+      }
+      select.value = language;
+    }
+    const marks = { bold: 'bold', italic: 'italic', underline: 'underline', strike: 'strike', code: 'code', codeblock: 'codeBlock', bullet: 'bulletList', ordered: 'orderedList', blockquote: 'blockquote' };
+    document.querySelectorAll('[data-command]').forEach((button) => {
+      const mark = marks[button.dataset.command];
+      if (mark) button.setAttribute('aria-pressed', String(editor.isActive(mark)));
+    });
+  }
+  editor.on('transaction', syncToolbar);
+
+  $('title').addEventListener('input', () => {
+    if (!state.current && !$('slug').dataset.custom) $('slug').value = slugify($('title').value);
+  });
+  $('slug').addEventListener('input', () => { $('slug').dataset.custom = 'true'; });
+  $('title').addEventListener('keydown', (event) => {
+    if (event.key !== 'Enter') return;
+    event.preventDefault();
+    editor.commands.focus('start');
+  });
+
   document.querySelectorAll('[data-command]').forEach((button) => button.addEventListener('click', () => {
-    const command = button.dataset.command; const chain = editor.chain().focus();
-    ({ paragraph: () => chain.setParagraph(), h1: () => chain.setHeading({ level: 1 }), h2: () => chain.setHeading({ level: 2 }), h3: () => chain.setHeading({ level: 3 }), bold: () => chain.toggleBold(), italic: () => chain.toggleItalic(), underline: () => chain.toggleUnderline(), strike: () => chain.toggleStrike(), code: () => chain.toggleCode(), blockquote: () => chain.toggleBlockquote(), bullet: () => chain.toggleBulletList(), ordered: () => chain.toggleOrderedList(), hr: () => chain.setHorizontalRule(), table: () => chain.insertTable({ rows: 3, cols: 3, withHeaderRow: true }), link: () => { const href = prompt('URL'); return href ? chain.setLink({ href }) : chain; }, image: () => $('image-file').click() }[command] || (() => chain))().run();
+    const command = button.dataset.command;
+    if (command === 'link') {
+      $('link-text').value = editor.state.doc.textBetween(editor.state.selection.from, editor.state.selection.to);
+      $('link-url').value = editor.getAttributes('link').href || '';
+      $('link-dialog').showModal();
+      ($('link-text').value ? $('link-url') : $('link-text')).focus();
+      return;
+    }
+    if (command === 'image') {
+      $('image-file').click();
+      return;
+    }
+    const chain = editor.chain().focus();
+    const commands = {
+      paragraph: () => chain.setParagraph(), h2: () => chain.toggleHeading({ level: 2 }),
+      h3: () => chain.toggleHeading({ level: 3 }), bold: () => chain.toggleBold(),
+      italic: () => chain.toggleItalic(), underline: () => chain.toggleUnderline(),
+      strike: () => chain.toggleStrike(), code: () => chain.toggleCode(),
+      codeblock: () => chain.toggleCodeBlock(), blockquote: () => chain.toggleBlockquote(),
+      bullet: () => chain.toggleBulletList(), ordered: () => chain.toggleOrderedList(),
+      hr: () => chain.setHorizontalRule(),
+      table: () => chain.insertTable({ rows: 3, cols: 3, withHeaderRow: true }),
+    };
+    commands[command]().run();
   }));
-  $('code-language').addEventListener('change', (event) => editor.chain().focus().setCodeBlock({ language: event.target.value }).run());
-  const imageInput = document.createElement('input'); imageInput.type = 'file'; imageInput.accept = 'image/*'; imageInput.hidden = true; imageInput.id = 'image-file'; document.body.append(imageInput);
-  imageInput.addEventListener('change', async () => { if (!imageInput.files[0]) return; try { await insertImage(imageInput.files[0]); } catch (error) { setStatus(errorMessage(error), true); } });
-  $('editor').addEventListener('dragover', (event) => { event.preventDefault(); });
-  $('editor').addEventListener('drop', async (event) => { event.preventDefault(); const file = [...event.dataTransfer.files].find((item) => item.type.startsWith('image/')); if (!file) return; try { await insertImage(file); } catch (error) { setStatus(errorMessage(error), true); } });
-  $('editor').addEventListener('paste', async (event) => { const file = [...event.clipboardData.files].find((item) => item.type.startsWith('image/')); if (!file) return; event.preventDefault(); try { await insertImage(file); } catch (error) { setStatus(errorMessage(error), true); } });
+  $('code-language').addEventListener('change', (event) => {
+    editor.chain().focus().updateAttributes('codeBlock', { language: event.target.value || null }).run();
+  });
+
+  $('cancel-link').addEventListener('click', () => $('link-dialog').close());
+  $('link-dialog').addEventListener('close', () => editor.commands.focus());
+  $('link-form').addEventListener('submit', (event) => {
+    event.preventDefault();
+    const input = $('link-url');
+    const href = input.value.trim();
+    let safe = false;
+    try {
+      safe = ['http:', 'https:', 'mailto:'].includes(new URL(href, location.origin).protocol);
+    } catch {}
+    if (!href || !safe) {
+      input.setCustomValidity('Enter a web address, email link, or relative URL.');
+      input.reportValidity();
+      return;
+    }
+    const label = $('link-text').value.trim() || href;
+    editor.commands.insertContent({ type: 'text', text: label, marks: [{ type: 'link', attrs: { href } }] });
+    $('link-dialog').close();
+  });
+  $('link-url').addEventListener('input', () => $('link-url').setCustomValidity(''));
+
+  const imageInput = document.createElement('input');
+  imageInput.type = 'file';
+  imageInput.accept = $('cover-file').accept;
+  imageInput.hidden = true;
+  imageInput.id = 'image-file';
+  document.body.append(imageInput);
+  const attach = (file, cover) => attachImage(file, cover).catch((error) => {
+    setStatus(errorMessage(error), true);
+    setText('save-status', 'Image upload failed');
+  });
+  imageInput.addEventListener('change', () => {
+    const file = imageInput.files[0];
+    imageInput.value = '';
+    if (file) attach(file);
+  });
+  $('editor').addEventListener('dragover', (event) => {
+    if (event.dataTransfer.types.includes('Files')) event.preventDefault();
+  });
+  $('editor').addEventListener('drop', (event) => {
+    const file = [...event.dataTransfer.files].find((item) => item.type.startsWith('image/'));
+    if (!file) return;
+    event.preventDefault();
+    const point = editor.view.posAtCoords({ left: event.clientX, top: event.clientY });
+    if (point) editor.commands.setTextSelection(point.pos);
+    attach(file);
+  });
+  $('editor').addEventListener('paste', (event) => {
+    const file = [...event.clipboardData.files].find((item) => item.type.startsWith('image/'));
+    if (!file) return;
+    event.preventDefault();
+    attach(file);
+  });
   function startNew(collection) {
+    if (state.saving) return;
+    state.loadId = (state.loadId || 0) + 1;
     state.current = null;
     setEditorMode(collection);
     fill({}, '');
@@ -345,20 +543,46 @@ const authStart = import.meta.env.PUBLIC_ADMIN_BACKEND === 'netlify'
     setStatus('');
     setText('save-status', 'Ready to write');
   }
-  $('new-blog').addEventListener('click', () => startNew('blog'));
-  $('new-writeup').addEventListener('click', () => startNew('writeups'));
+  function canLeaveArticle() {
+    return !state.dirty || confirm('Discard the unsaved changes to this article?');
+  }
+  function createArticle(collection) {
+    if (canLeaveArticle()) {
+      startNew(collection);
+      $('title').focus();
+    }
+  }
+  $('new-blog').addEventListener('click', () => createArticle('blog'));
+  $('new-writeup').addEventListener('click', () => createArticle('writeups'));
   $('article-search').addEventListener('input', renderList); $('collection-filter').addEventListener('change', renderList);
   $('save-draft').addEventListener('click', () => save(true).catch((error) => setStatus(errorMessage(error), true)));
   $('article-form').addEventListener('submit', (event) => { event.preventDefault(); save(false).catch((error) => setStatus(errorMessage(error), true)); });
-  $('cover-file').addEventListener('change', () => $('cover-file').files[0] && upload($('cover-file').files[0]).catch((error) => setStatus(errorMessage(error), true)));
-  $('remove-cover').addEventListener('click', () => { state.coverUrl = ''; $('cover-file').value = ''; setCoverPreview(''); setText('save-status', 'Cover removed; save the article to apply it'); });
+  $('cover-file').addEventListener('change', () => {
+    const file = $('cover-file').files[0];
+    $('cover-file').value = '';
+    if (file) attach(file, true);
+  });
+  $('remove-cover').addEventListener('click', () => { state.coverUrl = ''; markDirty(); $('cover-file').value = ''; setCoverPreview(''); setText('save-status', 'Cover removed; save the article to apply it'); });
   $('delete-button').addEventListener('click', async () => { if (!state.current || !confirm('Delete this article permanently?')) return; try { await request(`${api}?action=delete&collection=${state.collection}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ action: 'delete', path: state.current.path, sha: state.current.sha }) }); state.current = null; startNew(state.collection); setStatus(''); await loadList(); } catch (error) { setStatus(errorMessage(error), true); } });
-  $('preview-button').addEventListener('click', () => { $('preview-content').innerHTML = editor.getHTML(); $('preview-dialog').showModal(); });
-  $('logout').addEventListener('click', () => { window.location.href = `${auth}?route=logout`; });
+  $('preview-button').addEventListener('click', () => {
+    setText('preview-title', $('title').value.trim() || 'Untitled article');
+    setText('preview-description', $('description').value.trim());
+    $('preview-cover').hidden = !state.coverUrl;
+    if (state.coverUrl) $('preview-cover').src = $('cover-preview').src;
+    $('preview-content').innerHTML = editor.getHTML();
+    const codeBlocks = editor.view.dom.querySelectorAll('pre > code');
+    $('preview-content').querySelectorAll('pre > code').forEach((code, index) => {
+      if (codeBlocks[index]) code.innerHTML = codeBlocks[index].innerHTML;
+    });
+    formatArticleContent($('preview-content'));
+    $('preview-dialog').showModal();
+  });
+  $('logout').addEventListener('click', () => { if (canLeaveArticle()) window.location.href = `${auth}?route=logout`; });
   async function init() {
     try { const me = await request(`${auth}?route=me`); state.csrf = me.csrf; $('login-panel').hidden = true; $('admin-app').hidden = false; setText('user-name', me.login); await loadList(); }
     catch (error) { $('login-error').hidden = false; $('login-error').textContent = new URLSearchParams(location.search).get('login') === 'success' ? `Login could not be verified: ${errorMessage(error)}` : ''; }
   }
+  startNew('blog');
   init();
 </script>
 
@@ -373,11 +597,9 @@ const authStart = import.meta.env.PUBLIC_ADMIN_BACKEND === 'netlify'
   .dashboard-toolbar, .editor-top, .editor-footer, .list-heading { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); }
   .dashboard-toolbar { margin-bottom: var(--space-3); }
   .toolbar-actions, .editor-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
-  .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-2); margin-bottom: var(--space-3); }
-  .stat-card { display: grid; gap: .25rem; padding: var(--space-2); border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface-raised); }
-  .stat-card strong { font-size: var(--text-xl); }
-  .stat-card span, .field-help, small { color: var(--color-text-secondary); font-size: var(--text-xs); }
-  .dashboard-layout { display: grid; grid-template-columns: minmax(17rem, .28fr) minmax(0, 1fr); gap: var(--space-3); align-items: start; }
+  .field-help, small { color: var(--color-text-secondary); font-size: var(--text-xs); }
+  .dashboard-layout { display: grid; grid-template-columns: minmax(13rem, 16rem) minmax(0, 1fr); gap: clamp(1rem, 3vw, 3rem); align-items: start; }
+  .editor-panel { min-width: 0; }
   .article-list-panel { position: sticky; top: 5rem; }
   .list-heading { margin-bottom: var(--space-2); }
   .list-heading h2, .editor-top h2 { font-size: var(--text-lg); }
@@ -387,42 +609,38 @@ const authStart = import.meta.env.PUBLIC_ADMIN_BACKEND === 'netlify'
   .article-list-item { display: grid; width: 100%; gap: .25rem; text-align: left; color: var(--color-text-secondary); background: transparent; border: 0; border-bottom: 1px solid var(--color-border); padding: .75rem 0; cursor: pointer; }
   .article-list-item:hover { color: var(--color-accent-strong); }
   .article-list-item span { font-size: var(--text-xs); }
-  .writing-shell { display: grid; grid-template-columns: minmax(0, 1fr) 16rem; gap: var(--space-4); padding: clamp(1.25rem, 3vw, 2.5rem) 0; border: 0; box-shadow: none; background: transparent; }
-  .writing-shell > .editor-top { grid-column: 1 / -1; }
-  .writing-main { min-width: 0; max-width: 52rem; width: 100%; }
+  .writing-shell { max-width: 54rem; margin-inline: auto; padding: clamp(1rem, 3vw, 2.5rem); background: var(--color-bg); }
+  .editor-top { margin-bottom: var(--space-4); }
+  .writing-main { min-width: 0; }
   .title-field input { border: 0; background: transparent; padding: 0; font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 600; letter-spacing: -.04em; line-height: 1.1; }
   .title-field input::placeholder { color: var(--color-text-secondary); opacity: .7; }
   .subtitle-field { margin-top: var(--space-2); }
   .subtitle-field textarea { border: 0; resize: vertical; background: transparent; padding-inline: 0; color: var(--color-text-secondary); font-size: var(--text-lg); line-height: var(--leading-snug); }
-  .field-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); margin-top: var(--space-2); }
   label { display: grid; gap: .35rem; font-size: var(--text-sm); color: var(--color-text-secondary); }
-  fieldset, .settings-sidebar details { display: grid; gap: var(--space-2); border: 1px solid var(--color-border); border-radius: var(--radius-md); margin: 0 0 var(--space-2); padding: var(--space-2); }
+  fieldset, .settings-sidebar { min-width: 0; border: 1px solid var(--color-border); border-radius: var(--radius-md); margin-top: var(--space-2); padding: var(--space-2); }
+  fieldset { display: grid; gap: var(--space-2); }
   legend, summary { color: var(--color-text-primary); padding-inline: .25rem; font-size: var(--text-sm); font-weight: 600; cursor: pointer; }
-  .settings-content { display: grid; gap: var(--space-2); }
-  .editor-toolbar { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: var(--space-4); padding: .6rem 0; border-block: 1px solid var(--color-border); background: transparent; position: sticky; top: 0; z-index: 2; }
-  .editor-toolbar button { border: 1px solid transparent; border-radius: var(--radius-sm); padding: .4rem .55rem; font-size: var(--text-xs); }
-  .editor-toolbar button:hover { border-color: var(--color-accent); }
-  .editor-toolbar select { width: auto; padding: .35rem; font-size: var(--text-xs); }
-  .rich-editor { min-height: 34rem; padding: var(--space-4) .25rem; border: 0; background: transparent; line-height: var(--leading-relaxed); font-size: var(--text-lg); }
-  .rich-editor, .rich-editor:focus-within, .rich-editor:focus { outline: none !important; border: 0 !important; box-shadow: none !important; }
-  .rich-editor :global(.ProseMirror), .rich-editor :global(.ProseMirror:focus), .rich-editor :global(.ProseMirror-focused), .rich-editor :global([contenteditable]:focus) { min-height: 34rem; outline: none !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; }
-  .rich-editor :global(p.is-editor-empty:first-child::before) { color: var(--color-text-secondary); content: attr(data-placeholder); float: left; height: 0; pointer-events: none; }
-  .rich-editor :global(h1), .rich-editor :global(h2), .rich-editor :global(h3) { margin-block: var(--space-3) var(--space-1); }
-  .rich-editor :global(ul), .rich-editor :global(ol) { padding-left: 1.5rem; margin-block: var(--space-2); }
-  .rich-editor :global(ul) { list-style: disc; }
-  .rich-editor :global(ol) { list-style: decimal; }
-  .rich-editor :global(li) { margin-block: .35rem; }
-  .rich-editor :global(blockquote) { margin-block: var(--space-3); border-left: 3px solid var(--color-border-strong); padding-left: var(--space-2); color: var(--color-text-secondary); }
-  .rich-editor :global(pre) { overflow-x: auto; padding: var(--space-2); background: var(--color-surface); border-radius: 6px; }
-  .rich-editor :global(img) { max-width: 100%; border-radius: 6px; }
+  .settings-content { display: grid; gap: var(--space-2); margin-top: var(--space-2); }
+  .editor-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem; padding: .45rem; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); position: sticky; top: 0; z-index: 2; }
+  .editor-toolbar button { border: 1px solid transparent; border-radius: var(--radius-sm); padding: .35rem .55rem; min-height: 2.25rem; font-size: .875rem; cursor: pointer; }
+  .editor-toolbar button:hover, .editor-toolbar button[aria-pressed="true"] { border-color: var(--color-accent-border); background: var(--color-accent-muted); }
+  .editor-toolbar select { width: auto; padding: .35rem; font-size: .875rem; }
+  .code-help { color: var(--color-text-secondary); margin-top: .5rem; font-size: .875rem; }
+  .rich-editor { min-width: 0; }
+  .rich-editor :global(.ProseMirror) { min-height: 25rem; padding-block: 1px 1rem; outline: none; }
+  .rich-editor :global(p.is-editor-empty:first-child::before) { color: var(--color-text-secondary); content: attr(data-placeholder); float: inline-start; height: 0; pointer-events: none; }
+  .rich-editor :global(.tableWrapper) { overflow-x: auto; }
+  .rich-editor :global(table) { display: table; }
+  .rich-editor :global(.selectedCell) { background: var(--color-accent-muted); }
+  :global(.article-content .hljs-keyword), :global(.article-content .hljs-tag) { color: #ff7b72; }
+  :global(.article-content .hljs-string), :global(.article-content .hljs-attr) { color: #a5d6ff; }
+  :global(.article-content .hljs-number), :global(.article-content .hljs-literal) { color: #79c0ff; }
+  :global(.article-content .hljs-comment) { color: #9ca7b3; }
+  :global(.article-content .hljs-title) { color: #d2a8ff; }
+  [hidden] { display: none !important; }
   .cover-preview-wrap { display: grid; gap: .5rem; margin-top: .5rem; }
   .cover-preview-wrap img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid var(--color-border); border-radius: var(--radius-md); }
   .remove-cover { justify-self: start; color: var(--color-danger); font-size: var(--text-xs); }
-  .slash-menu { position: relative; z-index: 3; display: grid; width: min(18rem, 100%); gap: .25rem; margin-top: -.5rem; padding: .4rem; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface-raised); box-shadow: 0 12px 30px rgba(0,0,0,.25); }
-  .slash-menu[hidden] { display: none; }
-  .slash-menu button { display: grid; gap: .1rem; padding: .55rem .65rem; border-radius: var(--radius-sm); text-align: left; }
-  .slash-menu button:hover { background: var(--color-accent-muted); }
-  .slash-menu span { color: var(--color-text-secondary); font-size: var(--text-xs); }
   .editor-footer { margin-top: var(--space-2); align-items: center; padding-top: var(--space-2); border-top: 1px solid var(--color-border); }
   .admin-button { display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--color-border-strong); border-radius: 6px; padding: .65rem 1rem; cursor: pointer; font-size: var(--text-sm); }
   .admin-button-primary { background: var(--color-accent); color: #17191c; border-color: var(--color-accent); }
@@ -434,7 +652,20 @@ const authStart = import.meta.env.PUBLIC_ADMIN_BACKEND === 'netlify'
   .preview-dialog { width: min(52rem, calc(100% - 2rem)); max-height: 90vh; overflow: auto; color: var(--color-text-primary); background: var(--color-bg); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: var(--space-4); }
   .preview-dialog::backdrop { background: rgba(0,0,0,.75); }
   .close-button { float: right; font-size: 1.5rem; cursor: pointer; }
-  @media (max-width: 980px) { .writing-shell { grid-template-columns: 1fr; } .settings-sidebar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); } .settings-sidebar details, .settings-sidebar fieldset { margin: 0; } }
-  @media (max-width: 800px) { .dashboard-layout { grid-template-columns: 1fr; } .article-list-panel { position: static; } }
-  @media (max-width: 600px) { .field-grid, .stats-grid, .settings-sidebar { grid-template-columns: 1fr; } .dashboard-toolbar, .editor-footer { align-items: stretch; flex-direction: column; } .writing-shell { padding: var(--space-2); } .rich-editor { padding-top: var(--space-3); } }
+  .preview-header { margin: 1rem 0 2.5rem; overflow-wrap: anywhere; }
+  .preview-header h1 { font-size: clamp(2rem, 5vw, 3.75rem); line-height: 1.12; }
+  .preview-header p { margin-block: .75rem 1rem; color: var(--color-text-secondary); font-size: var(--text-lg); }
+  .preview-header img { width: 100%; max-height: 30rem; object-fit: cover; border-radius: var(--radius-md); }
+  .link-dialog { max-width: 28rem; }
+  .link-dialog form { display: grid; gap: 1rem; }
+  .link-dialog .editor-actions { justify-content: flex-end; }
+  @media (max-width: 800px) {
+    .dashboard-layout { grid-template-columns: minmax(0, 1fr); }
+    .article-list-panel { position: static; }
+    #article-list { max-height: 10rem; overflow-y: auto; }
+  }
+  @media (max-width: 600px) {
+    .dashboard-toolbar, .editor-footer { align-items: stretch; flex-direction: column; }
+    .writing-shell { padding: var(--space-2); }
+  }
 </style>
