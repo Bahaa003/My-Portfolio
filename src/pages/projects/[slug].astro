@@ -1,5 +1,7 @@
 ---
 import { render } from 'astro:content';
+import '../../styles/article-content.css';
+import { withBase } from '../../lib/urls';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ConfidentialityNotice from '../../components/ui/ConfidentialityNotice.astro';
 import Tag from '../../components/ui/Tag.astro';
@@ -21,19 +23,14 @@ const dateStr = entry.data.date
   ? entry.data.date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })
   : null;
 
-const categoryLabel: Record<string, string> = {
-  'professional-security-work': 'Professional Security Work',
-  'security-investigation': 'Security Investigation',
-  'personal-project': 'Personal Project',
-  research: 'Research',
-};
 ---
 
 <BaseLayout title={entry.data.title} description={entry.data.description} type="article">
   <article class="page section">
     <div class="prose-width">
-      <p class="mono text-secondary">{categoryLabel[entry.data.category]}</p>
+      <a class="back-link" href={withBase('/work')}>All work</a>
       <h1>{entry.data.title}</h1>
+      <p class="project-description text-secondary">{entry.data.description}</p>
       <p class="project-meta mono text-secondary">
         {dateStr ? `${dateStr} · ` : ''}<Badge tone={entry.data.status === 'completed' ? 'success' : 'neutral'}>{entry.data.status}</Badge>
       </p>
@@ -49,7 +46,7 @@ const categoryLabel: Record<string, string> = {
       )}
     </div>
 
-    <div class="prose-width article-body">
+    <div class="prose-width article-content">
       <Content />
     </div>
   </article>
@@ -57,7 +54,8 @@ const categoryLabel: Record<string, string> = {
 
 <style>
   h1 {
-    font-size: var(--text-3xl);
+    font-size: clamp(2.15rem, 5vw, 3.75rem);
+    letter-spacing: -.045em;
     margin-block: 0.25rem var(--space-2);
   }
 
@@ -75,31 +73,7 @@ const categoryLabel: Record<string, string> = {
     margin-top: var(--space-2);
   }
 
-  .article-body {
-    margin-top: var(--space-4);
-    font-size: var(--text-base);
-    line-height: var(--leading-relaxed);
-  }
-
-  .article-body :global(h2) {
-    font-size: var(--text-xl);
-    margin-top: var(--space-5);
-    margin-bottom: var(--space-2);
-  }
-
-  .article-body :global(p) {
-    margin-block: var(--space-2);
-  }
-
-  .article-body :global(ul) {
-    margin-block: var(--space-2);
-    padding-left: 1.25rem;
-    list-style: disc;
-  }
-
-  .article-body :global(a) {
-    color: var(--color-accent-strong);
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
+  .article-content { margin-top: var(--space-4); }
+  .project-description { margin-bottom: 1rem; }
+  .back-link { color: var(--color-accent-strong); text-decoration: underline; text-underline-offset: .22em; font-size: var(--text-sm); }
 </style>

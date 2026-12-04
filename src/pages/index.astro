@@ -2,21 +2,13 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/home/Hero.astro';
 import SelectedWork from '../components/home/SelectedWork.astro';
-import HowIWork from '../components/home/HowIWork.astro';
-import TechnicalFocus from '../components/home/TechnicalFocus.astro';
-import TrainingCertifications from '../components/home/TrainingCertifications.astro';
-import AboutPreview from '../components/home/AboutPreview.astro';
+import LatestWriteups from '../components/home/LatestWriteups.astro';
 import ContactLinks from '../components/home/ContactLinks.astro';
-import LatestVideos from '../components/home/LatestVideos.astro';
 ---
 
 <BaseLayout>
   <Hero />
-  <SelectedWork />
-  <HowIWork />
-  <TechnicalFocus />
-  <TrainingCertifications />
-  <LatestVideos />
-  <AboutPreview />
+  <SelectedWork featured />
+  <LatestWriteups />
   <ContactLinks />
 </BaseLayout>

@@ -6,8 +6,8 @@ const currentPath = Astro.url.pathname;
 
 function isActive(href: string): boolean {
   const fullHref = withBase(href);
-  if (href === '/') return currentPath === fullHref;
-  return currentPath.startsWith(fullHref);
+  if (href === '/work' && currentPath.startsWith(withBase('/projects/'))) return true;
+  return currentPath === fullHref || currentPath.startsWith(`${fullHref}/`);
 }
 ---
 

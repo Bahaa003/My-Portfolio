@@ -1,5 +1,5 @@
 ---
-import { NAV_LINKS, SOCIAL_LINKS, SITE } from '../../config/site';
+import { SOCIAL_LINKS, SITE } from '../../config/site';
 import { withBase } from '../../lib/urls';
 
 const year = new Date().getFullYear();
@@ -8,14 +8,8 @@ const year = new Date().getFullYear();
 <footer class="site-footer">
   <div class="page footer-inner">
     <div class="footer-links">
-      {
-        NAV_LINKS.map((link, i) => (
-          <>
-            <a href={withBase(link.href)}>{link.label}</a>
-            {i < NAV_LINKS.length - 1 && <span aria-hidden="true">·</span>}
-          </>
-        ))
-      }
+      <a href={withBase('/contact')}>Contact</a>
+      <a href={withBase('/youtube')}>YouTube videos</a>
     </div>
 
     <div class="footer-socials">
@@ -52,7 +46,7 @@ const year = new Date().getFullYear();
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: var(--space-1);
+    gap: .5rem 1.25rem;
     font-size: var(--text-sm);
     color: var(--color-text-secondary);
   }

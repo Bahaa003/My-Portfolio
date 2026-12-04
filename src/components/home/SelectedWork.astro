@@ -1,104 +1,54 @@
 ---
-import SectionHeading from '../ui/SectionHeading.astro';
-import Card from '../ui/Card.astro';
+import { getPublicProjects, entrySlug } from '../../lib/collections';
 import { withBase } from '../../lib/urls';
 
-// Curated, non-identifying categories of work. Deliberately static rather
-// than pulled from the projects collection: these are stable category
-// descriptions, not individual case studies, and must never reference a
-// client, employer, or confidential target.
-const categories = [
-  {
-    eyebrow: '01',
-    title: 'Web & API Security Assessments',
-    scope: 'Web applications · APIs',
-    focus: 'Authentication · Authorization · Session handling · JWT · Common web vulnerabilities',
-    work: 'Request/response analysis · Vulnerability validation · Evidence collection · Technical reporting',
-    href: withBase('/projects/redacted-security-assessments'),
-  },
-  {
-    eyebrow: '02',
-    title: 'Configuration Assessments',
-    scope: 'Externally observable infrastructure and application configuration',
-    focus: 'HTTP security headers · TLS/HTTP controls · DNS exposure · Security configuration',
-    work: 'Configuration review · Evidence collection · Risk documentation · Remediation recommendations',
-    href: withBase('/work'),
-  },
-  {
-    eyebrow: '03',
-    title: 'Security Investigation',
-    scope: 'Publicly accessible web assets',
-    focus: 'Application and infrastructure analysis · Technical research · Evidence collection',
-    work: 'Investigation · Documentation · Technical analysis',
-    href: withBase('/projects/security-investigation'),
-  },
-] as const;
+interface Props {
+  featured?: boolean;
+}
+
+const { featured = false } = Astro.props;
+const projects = await getPublicProjects();
+const entries = featured ? projects.filter(({ data }) => data.featured).slice(0, 2) : projects;
 ---
 
-<section class="section-tight">
-  <div class="page">
-    <SectionHeading title="Selected security work" href={withBase('/work')} linkLabel="View all work" />
-    <div class="grid-auto">
-      {
-        categories.map((c) => (
-          <Card href={withBase(c.href)}>
-            <article class="work-category">
-              <span class="mono text-secondary">{c.eyebrow}</span>
-              <h3>{c.title}</h3>
-
-              <dl>
-                <div>
-                  <dt class="mono text-secondary">Scope</dt>
-                  <dd>{c.scope}</dd>
-                </div>
-                <div>
-                  <dt class="mono text-secondary">Focus</dt>
-                  <dd>{c.focus}</dd>
-                </div>
-                <div>
-                  <dt class="mono text-secondary">Work</dt>
-                  <dd>{c.work}</dd>
-                </div>
-              </dl>
-            </article>
-          </Card>
-        ))
-      }
+{entries.length > 0 && (
+  <section class:list={['case-studies', { 'page selected-work': featured }]} aria-labelledby={featured ? 'selected-work' : 'case-studies'}>
+    <div class="heading">
+      <h2 id={featured ? 'selected-work' : 'case-studies'}>{featured ? 'Selected work' : 'Case studies'}</h2>
+      {featured && <a href={withBase('/work')}>All work</a>}
     </div>
-  </div>
-</section>
+    <div class="studies">
+      {entries.map((entry) => (
+        <a class="study" href={withBase(`/projects/${entrySlug(entry)}`)}>
+          <h3>{entry.data.title}</h3>
+          <p class="text-secondary">{entry.data.description}</p>
+          <span class="study-link">Read case study</span>
+        </a>
+      ))}
+    </div>
+  </section>
+)}
 
 <style>
-  .work-category {
+  .selected-work { padding-block: 1.5rem clamp(2.5rem, 5vw, 4rem); }
+  .heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem 1rem; margin-bottom: 1.25rem; }
+  .heading h2 { font-size: clamp(1.55rem, 3vw, 2rem); }
+  .heading a, .study-link { font-size: var(--text-sm); color: var(--color-accent-strong); text-decoration: underline; text-underline-offset: .22em; }
+  .studies { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  .study {
     display: flex;
     flex-direction: column;
-    gap: var(--space-1);
-    min-height: 100%;
+    align-items: flex-start;
+    gap: .75rem;
+    padding: clamp(1.15rem, 3vw, 2rem);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    transition: border-color var(--transition-fast);
   }
-
-  .work-category h3 {
-    font-size: var(--text-lg);
-    margin-bottom: var(--space-1);
-  }
-
-  .work-category dl {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-2);
-    margin-top: var(--space-1);
-  }
-
-  .work-category dt {
-    font-size: var(--text-xs);
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    margin-bottom: 0.2rem;
-  }
-
-  .work-category dd {
-    margin: 0;
-    font-size: var(--text-sm);
-    line-height: var(--leading-relaxed);
-    color: var(--color-text-secondary);
-  }
+  .study:hover { border-color: var(--color-accent-border); }
+  .study h3 { font-size: var(--text-lg); }
+  .study p { max-width: 48ch; }
+  .study-link { margin-top: auto; padding-top: .25rem; }
+  @media (max-width: 650px) { .studies { grid-template-columns: 1fr; } }
 </style>

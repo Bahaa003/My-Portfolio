@@ -1,6 +1,6 @@
 ---
-title: "Redacted Web & API Security Assessments"
-description: "Authorized security assessment work covering web applications, APIs, authentication, authorization, vulnerabilities, and security configuration review."
+title: "Web & API Security Assessments"
+description: "Authorized reviews of web applications, APIs, authentication, and externally visible security configuration."
 category: "professional-security-work"
 tags: ["Web Security", "API Security", "Authentication", "Configuration Assessment"]
 status: "completed"
@@ -10,24 +10,24 @@ technologies: ["Burp Suite", "HTTP/HTTPS", "REST APIs"]
 confidentiality: "redacted"
 ---
 
-## Overview
+## Objective
 
-A collection of authorized security assessment engagements involving web applications, APIs, and externally exposed assets.
+Assess web applications and APIs within authorized scopes. The work covered access controls, session behavior, and application configuration to identify issues that could be validated and explained to the team responsible for remediation.
 
-Client names, targets, scope details, credentials, tokens, and confidential findings are intentionally omitted.
+## Assessment approach
 
-## Areas covered
+I examined how applications handled authentication, authorization, and sessions, including how APIs responded across different access levels. Configuration review was part of that assessment. It covered HTTP security headers, TLS and HTTP behavior, DNS, and other externally observable settings.
 
-- Authentication and authorization testing
-- Session and API behavior analysis
-- JWT security testing
-- Cross-Site Scripting (XSS)
-- Clickjacking
-- Security misconfiguration review
-- HTTP security-header analysis
-- DNS and externally observable configuration review
-- Vulnerability validation and technical reporting
+## Evidence and reporting
 
-## Reporting
+I validated observations before reporting them, documented the behavior that supported each finding, and explained the possible impact. Reports paired that evidence with remediation recommendations so the responsible team could prioritize changes and verify them after implementation.
 
-The assessment work included evidence collection, impact analysis, and remediation-oriented technical reporting.
+## Illustrative report excerpt
+
+This example uses fictional details to show the reporting format.
+
+> **Observation:** A sample authenticated response containing account data allowed storage by shared caches.
+>
+> **Impact:** Where a shared cache is in use, an account response could be retained outside the user's session.
+>
+> **Recommendation:** Set a suitable cache policy for sensitive responses and verify the effective headers through the production delivery path.
