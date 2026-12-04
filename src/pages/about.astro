@@ -373,13 +373,29 @@ const securityTopics = [
   }
 
   /* Languages */
+  .lang-list {
+    max-width: 32rem;
+  }
+
   .lang-list li {
-    display: flex;
-    justify-content: space-between;
-    max-width: 24rem;
-    padding-block: var(--space-1);
+    display: grid;
+    grid-template-columns: 6rem minmax(0, 1fr);
+    gap: clamp(.75rem, 3vw, 1.5rem);
+    align-items: baseline;
+    padding-block: .65rem;
     border-bottom: var(--border-width) solid var(--color-border);
     font-size: var(--text-sm);
+  }
+
+  .lang-list li span:last-child {
+    overflow-wrap: anywhere;
+  }
+
+  @media (max-width: 380px) {
+    .lang-list li {
+      grid-template-columns: 1fr;
+      gap: .2rem;
+    }
   }
 
   /* Contact / next step */
