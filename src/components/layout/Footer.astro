@@ -3,18 +3,18 @@ import { SOCIAL_LINKS, SITE } from '../../config/site';
 import { withBase } from '../../lib/urls';
 
 const year = new Date().getFullYear();
+const footerSocials = SOCIAL_LINKS.filter(({ icon }) => icon !== 'youtube');
 ---
 
 <footer class="site-footer">
   <div class="page footer-inner">
     <div class="footer-links">
       <a href={withBase('/contact')}>Contact</a>
-      <a href={withBase('/youtube')}>YouTube videos</a>
     </div>
 
     <div class="footer-socials">
       {
-        SOCIAL_LINKS.map((social) => (
+        footerSocials.map((social) => (
           <a href={social.href} rel="me noreferrer" target={social.href.startsWith('http') ? '_blank' : undefined}>
             {social.label}
           </a>
