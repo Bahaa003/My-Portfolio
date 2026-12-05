@@ -1,12 +1,12 @@
 ---
-title: "Finally My First Blog Post"
+title: "Finally, My First Blog Post"
 description: "Why I started this blog and what I’m working toward as I begin my career in cybersecurity."
 date: 2026-12-06
 slug: "finally-my-first-blog-post"
 tags: []
 draft: false
 confidentiality: "public"
-category: "carrer"
+category: "Career"
 seoTitle: "My First Blog Post: Starting a Career in Cybersecurity"
 seoDescription: "Why I started blogging, what I’m learning in cybersecurity, and how I’m preparing to work abroad after graduation."
 ---
