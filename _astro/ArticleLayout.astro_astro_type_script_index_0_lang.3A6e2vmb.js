@@ -1,0 +1,1 @@
+import{t as e}from"./formatArticleContent.9LA7SSTy.js";document.querySelectorAll(`.article-content`).forEach(e);
